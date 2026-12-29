@@ -1,790 +1,156 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PADI - Portal Administrasi Digital</title>
-    <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/a/a0/Lambang_Kabupaten_Aceh_Timur.png" />
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS, Alpine, Lucide, FontAwesome, SweetAlert2 -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #030712;
-        }
-
-        [x-cloak] {
-            display: none !important;
-        }
-
-        /* Ambient Glow & Mesh Gradient Background */
-        .bg-portal {
-            background-color: #030712;
-            background-image: 
-                radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
-                radial-gradient(at 90% 10%, rgba(168, 85, 247, 0.15) 0px, transparent 50%),
-                radial-gradient(at 50% 90%, rgba(236, 72, 153, 0.12) 0px, transparent 50%);
-        }
-
-        /* Glassmorphism Ultra Modern */
-        .glass-panel {
-            background: rgba(17, 24, 39, 0.6);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-        }
-
-        .glass-card {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .glass-card:hover {
-            transform: translateY(-8px);
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
-            border-color: rgba(255, 255, 255, 0.2);
-            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
-        }
-
-        /* Custom Hover Glow per Card */
-        .card-sisuper:hover { box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.3); border-color: rgba(99, 102, 241, 0.4); }
-        .card-siasu:hover { box-shadow: 0 20px 40px -15px rgba(236, 72, 153, 0.3); border-color: rgba(236, 72, 153, 0.4); }
-        .card-sibuta:hover { box-shadow: 0 20px 40px -15px rgba(245, 158, 11, 0.3); border-color: rgba(245, 158, 11, 0.4); }
-
-        /* Floating Light Orbs */
-        @keyframes float-slow {
-            0%, 100% { transform: translate(0px, 0px) scale(1); }
-            50% { transform: translate(20px, -20px) scale(1.05); }
-        }
-
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(100px);
-            pointer-events: none;
-            animation: float-slow 10s ease-in-out infinite;
-        }
-
-        /* Loader Spinner */
-        .loader {
-            width: 44px;
-            height: 44px;
-            border: 3px solid rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            border-top-color: #818cf8;
-            animation: spin 0.8s ease-in-out infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PADI - Portal Administrasi Digital</title>
+<link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/a/a0/Lambang_Kabupaten_Aceh_Timur.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef4ec;--card:#fff;--ink:#0f261b;--muted:#55695e;--line:#dbe7dc;--gold:#ffc94a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#06120c;--card:#0f2118;--ink:#edf6ee;--muted:#9db5a6;--line:#213a2d}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:relative;overflow:hidden;color:#fff;padding:28px 0 150px;background:radial-gradient(circle at 85% 15%,rgba(255,201,74,.35),transparent 40%),linear-gradient(150deg,#062a1d,#0f5a3a 60%,#17804b)}
+header .wrap{position:relative;z-index:1}
+.sawah{position:absolute;left:0;bottom:-1px;width:100%;height:120px}
+.instansi{display:flex;align-items:center;gap:14px}
+.instansi img{width:50px;height:auto}
+.instansi p{font-weight:700;line-height:1.35}
+.instansi span{display:block;font-weight:400;font-size:.85rem;opacity:.8}
+.hero{display:grid;grid-template-columns:1fr minmax(0,360px);gap:32px;align-items:center;margin-top:44px}
+h1{font-size:clamp(4.5rem,15vw,9rem);font-weight:800;line-height:.9;letter-spacing:-.04em;background:linear-gradient(180deg,#fff 35%,#ffd873);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:16px;font-size:1.2rem;font-weight:500}
+.panel{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:28px;padding:24px;text-align:center}
+.jam{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.switch{display:grid;grid-template-columns:1fr 1fr;padding:5px;margin-top:8px;border-radius:99px;background:rgba(0,0,0,.3)}
+.switch button{font:800 1.25rem 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;background:none;border:0;border-radius:99px;padding:8px;cursor:pointer;transition:background .2s}
+.switch button[aria-pressed=true]{background:var(--gold);color:#10271c}
+#label-tahun{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:.85rem}
+main{position:relative;z-index:2;flex:1;margin-top:-56px;margin-bottom:48px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.app{--c:#e0508a;display:flex;flex-direction:column;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card) 55%);border:1px solid var(--line);border-radius:26px;padding:28px;color:inherit;text-decoration:none;box-shadow:0 18px 40px -24px rgba(0,30,15,.45);transition:transform .25s,border-color .25s,box-shadow .25s}
+[data-app=sisuper]{--c:#4f6ef7}
+[data-app=map]{--c:#e79a12}
+.app:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 26px 44px -22px var(--c)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.app img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:20px;padding:10px;box-shadow:0 8px 20px -10px var(--c)}
+.app h2{font-size:1.75rem;margin-top:20px}
+.app h3{font-size:.9rem;margin-bottom:10px}
+.app p{font-size:.9rem;color:var(--muted);flex:1}
+.buka{margin-top:22px;padding:11px 16px;border-radius:14px;text-align:center;font-weight:700;font-size:.9rem;background:color-mix(in srgb,var(--c) 16%,transparent);transition:background .25s}
+.app:hover .buka{background:var(--c);color:#08150f}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}}
+@media(prefers-reduced-motion:reduce){.app{transition:none}}
+</style>
 </head>
-
-<body class="bg-portal text-slate-100 min-h-screen antialiased selection:bg-indigo-500 selection:text-white" x-data="votingApp()" x-init="init()">
-
-    <!-- Loading Overlay -->
-    <div x-show="loading" class="fixed inset-0 bg-gray-950/80 backdrop-blur-md flex items-center justify-center z-50" x-cloak>
-        <div class="glass-panel rounded-3xl p-8 flex flex-col items-center space-y-4 max-w-xs w-full text-center border border-white/10">
-            <div class="loader"></div>
-            <div>
-                <div class="text-white font-semibold text-base tracking-wide">Memproses...</div>
-                <p class="text-xs text-slate-400 mt-1">Sistem sedang merespons</p>
-            </div>
-        </div>
+<body>
+<header>
+  <svg class="sawah" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#ffc94a" opacity=".35" d="M0 70C220 10 420 100 660 62S1040 10 1200 48V120H0Z"/>
+    <path fill="#8fd16a" opacity=".3" d="M0 92C260 40 500 120 760 82S1080 52 1200 80V120H0Z"/>
+    <path style="fill:var(--bg)" d="M0 108C240 76 520 128 800 104S1100 92 1200 104V120H0Z"/>
+  </svg>
+  <div class="wrap">
+    <div class="instansi">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Lambang_Kabupaten_Aceh_Timur.png" alt="Lambang Kabupaten Aceh Timur">
+      <p>Pemerintah Kabupaten Aceh Timur<span>Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu (DPMPTSP)</span></p>
     </div>
-
-    <!-- Main Landing Container -->
-    <div x-show="currentPage === 'landing'" class="min-h-screen flex flex-col relative overflow-hidden justify-between" x-cloak>
-        
-        <!-- Background Glowing Orbs -->
-        <div class="absolute inset-0 overflow-hidden pointer-events-none">
-            <div class="orb w-[500px] h-[500px] bg-indigo-600/20 -top-32 -left-32"></div>
-            <div class="orb w-[400px] h-[400px] bg-purple-600/20 top-1/2 -right-32" style="animation-delay: -3s;"></div>
-            <div class="orb w-[450px] h-[450px] bg-pink-600/15 -bottom-32 left-1/3" style="animation-delay: -6s;"></div>
+    <div class="hero">
+      <div>
+        <h1>PADI</h1>
+        <p class="sub">Portal Administrasi Digital</p>
+      </div>
+      <div class="panel">
+        <p class="jam" id="jam"></p>
+        <p id="tanggal"></p>
+        <p id="label-tahun">Pilih tahun kerja</p>
+        <div class="switch" role="group" aria-labelledby="label-tahun">
+          <button type="button" data-tahun="2026">2026</button>
+          <button type="button" data-tahun="2027">2027</button>
         </div>
-
-        <!-- Main Content -->
-        <div class="container mx-auto px-4 py-12 flex-grow flex flex-col justify-center relative z-10 max-w-6xl">
-            
-            <!-- Hero Header -->
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-6">
-                
-                <!-- Logo Badge -->
-                <div class="inline-flex p-4 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-2xl shadow-2xl relative group">
-                    <div class="absolute inset-0 bg-indigo-500/20 rounded-3xl blur-xl group-hover:bg-indigo-500/40 transition duration-500"></div>
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Lambang_Kabupaten_Aceh_Timur.png" alt="DPMPTSP Kab. Aceh Timur" class="w-20 h-auto drop-shadow-2xl relative z-10">
-                </div>
-                
-                <!-- Headings -->
-                <div class="space-y-3">
-                    <h1 class="text-1xl md:text-2xl font-extrabold tracking-tight text-white leading-tight">
-						<span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">PEMERINTAH KABUPATEN ACEH TIMUR</span>
-                    </h1>
-                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
-                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">DPMPTSP</span>
-                    </h1>
-					
-                </div>
-
-                <p class="text-slate-400 text-sm md:text-base leading-relaxed max-w-2xl mx-auto font-normal">
-                    <b>PADI</b> - <b>P</b>ortal <b>A</b>dministrasi <b>Di</b>gital pada Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu Kabupaten Aceh Timur.
-                </p>
-            </div>
-
-            <!-- Cards Grid Section -->
-            <div class="grid md:grid-cols-3 gap-8 mb-8">
-                
-                <!-- Application Card 1: SiASU -->
-                <a href="https://dpmptsp-atim.github.io/siasu" target="_blank" class="group">
-                    <div class="glass-card card-siasu rounded-3xl p-8 h-full flex flex-col justify-between relative overflow-hidden">
-                        <div>
-                            <!-- Header Card: Icon & Status -->
-                            <div class="flex items-center justify-between mb-8">
-                                <div class="w-16 h-16 rounded-2xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center p-3 shadow-inner group-hover:scale-110 transition duration-300">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Logo_Aplikasi_SiASU.png" alt="Aplikasi SiASU" class="w-full h-full object-contain">
-                                </div>
-                                <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Aktif
-                                </span>
-                            </div>
-
-                            <!-- Title & Description -->
-                            <h3 class="text-2xl font-bold text-white group-hover:text-pink-300 transition duration-300 mb-1">SiASU</h3>
-                            <p class="text-xs text-pink-400 font-semibold mb-4">Sistem Agenda Surat</p>
-                            <p class="text-slate-400 text-sm leading-relaxed font-light">
-                                Pengelolaan agenda digital untuk Surat Masuk, Surat Keluar, dan Surat Keputusan (SK) secara mudah dan terorganisir.
-                            </p>
-                        </div>
-
-                        <!-- Footer Link Action -->
-                        <div class="mt-8 pt-5 border-t border-white/5 flex items-center justify-between text-xs font-semibold text-pink-400 group-hover:text-pink-300">
-                            <span>Buka Aplikasi</span>
-                            <div class="w-8 h-8 rounded-full bg-pink-500/10 flex items-center justify-center group-hover:bg-pink-500 group-hover:text-white transition duration-300">
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Application Card 2: SiSUPER -->
-                <a href="https://dpmptsp-atim.github.io/sisuper" target="_blank" class="group">
-                    <div class="glass-card card-sisuper rounded-3xl p-8 h-full flex flex-col justify-between relative overflow-hidden">
-                        <div>
-                            <!-- Header Card: Icon & Status -->
-                            <div class="flex items-center justify-between mb-8">
-                                <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center p-3 shadow-inner group-hover:scale-110 transition duration-300">
-                                    <img src="https://lh3.googleusercontent.com/d/1g-kvOsSFCFJGjg_BhHddhTfdr_klPHva" alt="Aplikasi SiSUPER" class="w-full h-full object-contain">
-                                </div>
-                                <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Aktif
-                                </span>
-                            </div>
-
-                            <!-- Title & Description -->
-                            <h3 class="text-2xl font-bold text-white group-hover:text-indigo-300 transition duration-300 mb-1">SiSUPER</h3>
-                            <p class="text-xs text-indigo-400 font-semibold mb-4">Sistem Surat Tugas dan Perjalanan Dinas</p>
-                            <p class="text-slate-400 text-sm leading-relaxed font-light">
-                                Data Pegawai beserta pembuatan Otomatisasi Administrasi Surat Tugas (ST) dan Surat Perjalanan Dinas (SPD).
-                            </p>
-                        </div>
-
-                        <!-- Footer Link Action -->
-                        <div class="mt-8 pt-5 border-t border-white/5 flex items-center justify-between text-xs font-semibold text-indigo-400 group-hover:text-indigo-300">
-                            <span>Buka Aplikasi</span>
-                            <div class="w-8 h-8 rounded-full bg-indigo-500/10 flex items-center justify-center group-hover:bg-indigo-500 group-hover:text-white transition duration-300">
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Application Card 3: MAP -->
-                <a href="https://dpmptsp-atim.github.io/map" target="_blank" class="group">
-                    <div class="glass-card card-sibuta rounded-3xl p-8 h-full flex flex-col justify-between relative overflow-hidden">
-                        <div>
-                            <!-- Header Card: Icon & Status -->
-                            <div class="flex items-center justify-between mb-8">
-                                <div class="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center p-3 text-amber-400 shadow-inner group-hover:scale-110 transition duration-300">
-                                   <img src="https://lh3.googleusercontent.com/d/1iwTEWJMERl2Ax88qE9GCZyEFIhCuIPfS" alt="Aplikasi MAP" class="w-full h-full object-contain">
-                                </div>
-                                <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Aktif
-                                </span>
-                            </div>
-
-                            <!-- Title & Description -->
-                            <h3 class="text-2xl font-bold text-white group-hover:text-amber-300 transition duration-300 mb-1">MAP</h3>
-                            <p class="text-xs text-amber-400 font-semibold mb-4">Manajemen Arsip Pegawai</p>
-                            <p class="text-slate-400 text-sm leading-relaxed font-light">
-                                Sistem penyimpanan, penataan, dan pemeliharaan dokumen Pegawai agar mudah ditemukan kembali saat dibutuhkan.
-                            </p>
-                        </div>
-
-                        <!-- Footer Link Action -->
-                        <div class="mt-8 pt-5 border-t border-white/5 flex items-center justify-between text-xs font-semibold text-amber-400 group-hover:text-amber-300">
-                            <span>Buka Aplikasi</span>
-                            <div class="w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition duration-300">
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- Footer -->
-        <footer class="py-6 text-center text-slate-500 text-xs relative z-10 border-t border-white/5 bg-gray-950/40 backdrop-blur-md">
-            <p>© <span x-text="new Date().getFullYear()"></span> NZR_2026_DPMPTSP</p>
-        </footer>
+      </div>
     </div>
+  </div>
+</header>
 
-    <!-- Script Application Logic -->
-    <script>
-        function votingApp() {
-            return {
-                currentPage: 'landing',
-                activeSection: 'dashboard',
-                isSidebarOpen: false,
-                loading: false,
-                loginError: '',
-                showAddCandidate: false,
+<main class="wrap">
+  <div class="apps">
+    <a class="app" data-app="siasu" target="_blank" rel="noopener">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Logo_Aplikasi_SiASU.png" alt="">
+      <h2>SiASU</h2><h3>Sistem Agenda Surat</h3>
+      <p>Pengelolaan agenda digital untuk Surat Masuk, Surat Keluar, dan Surat Keputusan (SK) secara mudah dan terorganisir.</p>
+      <span class="buka"></span>
+    </a>
+    <a class="app" data-app="sisuper" target="_blank" rel="noopener">
+      <img src="https://lh3.googleusercontent.com/d/1g-kvOsSFCFJGjg_BhHddhTfdr_klPHva" alt="">
+      <h2>SiSUPER</h2><h3>Sistem Surat Tugas dan Perjalanan Dinas</h3>
+      <p>Data Pegawai beserta pembuatan Otomatisasi Administrasi Surat Tugas (ST) dan Surat Perjalanan Dinas (SPD).</p>
+      <span class="buka"></span>
+    </a>
+    <a class="app" data-app="map" target="_blank" rel="noopener">
+      <img src="https://lh3.googleusercontent.com/d/1iwTEWJMERl2Ax88qE9GCZyEFIhCuIPfS" alt="">
+      <h2>MAP</h2><h3>Manajemen Arsip Pegawai</h3>
+      <p>Sistem penyimpanan, penataan, dan pemeliharaan dokumen Pegawai agar mudah ditemukan kembali saat dibutuhkan.</p>
+      <span class="buka"></span>
+    </a>
+  </div>
+</main>
 
-                showEditCandidate: false,
-                editCandidateForm: {
-                    id: null,
-                    nama: '',
-                    deskripsi: '',
-                    foto: ''
-                },
+<footer>© <span id="kini"></span> NZR_2026_DPMPTSP</footer>
 
-                showAddUser: false,
-                showEditUser: false,
-                userForm: {
-                    email: '',
-                    password: '',
-                    role: 'voter'
-                },
-                editUserForm: {
-                    originalEmail: '',
-                    email: '',
-                    role: '',
-                    newPassword: ''
-                },
+<script>
+// Alamat aplikasi per tahun. Ganti alamat 2027 jika versi barunya sudah ada.
+const LINK = {
+  2026: {
+    siasu:   'https://dpmptsp-atim.github.io/siasu',
+    sisuper: 'https://dpmptsp-atim.github.io/sisuper',
+    map:     'https://dpmptsp-atim.github.io/map'
+  },
+  2027: {
+    siasu:   'https://dpmptsp-atim.github.io/siasu',
+    sisuper: 'https://dpmptsp-atim.github.io/sisuper',
+    map:     'https://dpmptsp-atim.github.io/map'
+  }
+};
+const sekarang = new Date().getFullYear();
+let tahun = sekarang >= 2027 ? 2027 : 2026;
 
-                showChangePasswordModal: false,
-                changePasswordForm: {
-                    current: '',
-                    new: '',
-                    confirm: ''
-                },
+// Pilihan diingat, tetapi direset saat kalender berganti tahun
+try {
+  const s = JSON.parse(localStorage.getItem('padiTahun'));
+  if (s && s.saat === sekarang && LINK[s.tahun]) tahun = s.tahun;
+} catch (e) {}
 
-                isUploading: false,
-                uploadProgress: 0,
-                uploadFileName: '',
-                user: {
-                    email: '',
-                    role: ''
-                },
+function tampilkan() {
+  document.querySelectorAll('[data-tahun]').forEach(b =>
+    b.setAttribute('aria-pressed', Number(b.dataset.tahun) === tahun));
+  document.querySelectorAll('[data-app]').forEach(a => {
+    a.href = LINK[tahun][a.dataset.app] + '?tahun=' + tahun;
+    a.querySelector('.buka').textContent = 'Buka aplikasi tahun ' + tahun;
+  });
+}
+document.querySelectorAll('[data-tahun]').forEach(b => b.onclick = () => {
+  tahun = Number(b.dataset.tahun);
+  try { localStorage.setItem('padiTahun', JSON.stringify({ tahun, saat: sekarang })); } catch (e) {}
+  tampilkan();
+});
 
-                loginForm: {
-                    email: '',
-                    password: ''
-                },
-                candidateForm: {
-                    nama: '',
-                    deskripsi: '',
-                    foto: ''
-                },
-                candidates: [],
-                votes: [],
-                users: [],
-                userHasVoted: false,
-                votingResults: [],
+document.getElementById('kini').textContent = sekarang;
+tampilkan();
 
-                pieChartStyle() {
-                    if (this.votes.length === 0) {
-                        return { background: '#f3f4f6' };
-                    }
-                    const colors = ['#22c55e', '#3b82f6', '#8b5cf6', '#6b7280', '#ec4899'];
-                    let cumulativePercent = 0;
-                    const gradientStops = this.votingResults.map((result, index) => {
-                        const stop = `${colors[index % colors.length]} ${cumulativePercent}% ${cumulativePercent + result.percentage}%`;
-                        cumulativePercent += result.percentage;
-                        return stop;
-                    }).join(', ');
-                    return { background: `conic-gradient(${gradientStops})` };
-                },
-
-                callApi(functionName, ...args) {
-                    this.loading = true;
-                    return new Promise((resolve, reject) => {
-                        google.script.run
-                            .withSuccessHandler(response => {
-                                this.loading = false;
-
-                                if (response && response.success === false) {
-                                    console.error('Server-side operation failed:', response.message);
-                                    Swal.fire('Error', response.message, 'error');
-                                    reject(new Error(response.message));
-                                } else {
-                                    resolve(response);
-                                }
-                            })
-                            .withFailureHandler(error => {
-                                this.loading = false;
-                                console.error('Google Script Run Error:', error);
-                                Swal.fire('Error Kritis', `Terjadi kesalahan komunikasi dengan server: ${error.message}`, 'error');
-                                if (this.currentPage === 'dashboard') this.logout();
-                                reject(error);
-                            })[functionName](...args);
-                    });
-                },
-
-                formatDate(date) {
-                    if (!date) return '-';
-                    const options = {
-                        weekday: 'long',
-                        day: 'numeric',
-                        month: 'long',
-                        year: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit'
-                    };
-                    return new Date(date).toLocaleDateString('id-ID', options);
-                },
-
-                formatTimeAgo(date) {
-                    if (!date) return '-';
-                    const now = new Date();
-                    const diffMs = now - new Date(date);
-                    const diffMins = Math.floor(diffMs / 60000);
-                    const diffHours = Math.floor(diffMs / 3600000);
-                    const diffDays = Math.floor(diffMs / 86400000);
-                    if (diffMins < 1) return 'Baru saja';
-                    if (diffMins < 60) return `${diffMins} menit lalu`;
-                    if (diffHours < 24) return `${diffHours} jam lalu`;
-                    return `${diffDays} hari lalu`;
-                },
-
-                async loadAllData() {
-                    try {
-                        const [candidatesResult, votesResult, usersResult] = await Promise.all([
-                            this.callApi('getCandidates'),
-                            this.callApi('getVotes'),
-                            this.callApi('getUsers')
-                        ]);
-                        this.candidates = candidatesResult.data || [];
-                        this.votes = votesResult.data || [];
-                        this.users = usersResult.data || [];
-                        this.checkUserVoted();
-                        this.calculateResults();
-                        this.$nextTick(() => {
-                            lucide.createIcons();
-                        });
-                    } catch (error) {
-                        console.error("Gagal memuat semua data:", error);
-                    }
-                },
-
-                async login() {
-                    this.loginError = '';
-                    try {
-                        const result = await this.callApi('handleLogin', this.loginForm.email, this.loginForm.password);
-                        if (result.success) {
-                            this.user = result.user;
-                            localStorage.setItem('votingUser', JSON.stringify(this.user));
-                            this.currentPage = 'dashboard';
-                            await this.loadAllData();
-                        } else {
-                            this.loginError = result.message || 'User Name atau password salah!';
-                        }
-                    } catch (error) {
-                        this.loginError = error.message;
-                    }
-                },
-
-                logout() {
-                    localStorage.removeItem('votingUser');
-                    this.user = { email: '', role: '' };
-                    this.currentPage = 'landing';
-                    this.activeSection = 'dashboard';
-                    this.loginForm = { email: '', password: '' };
-                    this.userHasVoted = false;
-                    this.candidates = [];
-                    this.votes = [];
-                    this.users = [];
-                },
-
-                checkUserVoted() {
-                    this.userHasVoted = this.votes.some(vote => vote.email === this.user.email);
-                },
-
-                async vote(candidateId) {
-                    if (this.userHasVoted) {
-                        Swal.fire('Sudah Memilih', 'Anda sudah melakukan voting sebelumnya!', 'info');
-                        return;
-                    }
-
-                    Swal.fire({
-                        title: 'Konfirmasi Pilihan Anda',
-                        html: "Pilihan Anda akan direkam secara permanen dan <strong>tidak dapat diubah</strong>. Lanjutkan?",
-                        icon: 'question',
-                        showCancelButton: true,
-                        confirmButtonColor: '#6366f1',
-                        cancelButtonColor: '#d33',
-                        confirmButtonText: 'Ya, Saya Yakin!',
-                        cancelButtonText: 'Batal',
-                        reverseButtons: true
-                    }).then(async (result) => {
-                        if (result.isConfirmed) {
-                            try {
-                                const voteResult = await this.callApi('submitVote', this.user.email, candidateId);
-                                if (voteResult.success) {
-                                    const votesResult = await this.callApi('getVotes');
-                                    this.votes = votesResult.data;
-                                    this.checkUserVoted();
-                                    this.calculateResults();
-                                    Swal.fire('Voting Berhasil!', 'Terima kasih atas partisipasi Anda dalam pemilihan ini.', 'success');
-                                }
-                            } catch (error) {}
-                        }
-                    });
-                },
-
-                handleFileUpload(event) {
-                    const file = event.target.files[0];
-                    if (!file) return;
-
-                    this.uploadFileName = file.name;
-                    this.isUploading = true;
-                    this.uploadProgress = 0;
-                    const interval = setInterval(() => {
-                        if (this.uploadProgress < 100) {
-                            this.uploadProgress += 10;
-                        } else {
-                            clearInterval(interval);
-                        }
-                    }, 50);
-                },
-
-                closeAddCandidateModal() {
-                    this.showAddCandidate = false;
-                    this.candidateForm = { nama: '', deskripsi: '', foto: '' };
-                    document.getElementById('foto-upload').value = '';
-                    this.isUploading = false;
-                    this.uploadProgress = 0;
-                    this.uploadFileName = '';
-                },
-
-                openEditModal(candidate) {
-                    this.editCandidateForm = { ...candidate };
-                    this.showEditCandidate = true;
-                },
-
-                closeEditCandidateModal() {
-                    this.showEditCandidate = false;
-                    this.editCandidateForm = { id: null, nama: '', deskripsi: '', foto: '' };
-                },
-
-                async updateCandidate() {
-                    if (!this.editCandidateForm.nama.trim() || !this.editCandidateForm.deskripsi.trim()) {
-                        Swal.fire('Data Tidak Lengkap', 'Nama dan Deskripsi tidak boleh kosong.', 'error');
-                        return;
-                    }
-                    try {
-                        const result = await this.callApi('updateCandidate', this.editCandidateForm);
-                        if (result.success) {
-                            await this.loadAllData();
-                            this.closeEditCandidateModal();
-                            Swal.fire('Berhasil!', 'Data kandidat telah diperbarui.', 'success');
-                        }
-                    } catch (error) {}
-                },
-
-                async addCandidate() {
-                    if (!this.candidateForm.nama.trim() || !this.candidateForm.deskripsi.trim()) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Data Tidak Lengkap',
-                            text: 'Mohon pastikan Nama dan Deskripsi Kandidat telah diisi dengan benar.',
-                            confirmButtonColor: '#6366f1'
-                        });
-                        return;
-                    }
-
-                    const fileInput = document.getElementById('foto-upload');
-                    const file = fileInput.files[0];
-                    let fileData = null;
-
-                    const processAndSend = async (fileDataPayload) => {
-                        try {
-                            const result = await this.callApi('addCandidate', this.candidateForm.nama, this.candidateForm.deskripsi, fileDataPayload);
-                            if (result.success) {
-                                const candidatesResult = await this.callApi('getCandidates');
-                                this.candidates = candidatesResult.data;
-                                this.closeAddCandidateModal();
-                                this.calculateResults();
-                                Swal.fire('Berhasil', 'Kandidat baru berhasil ditambahkan!', 'success');
-                            }
-                        } catch (error) {}
-                    };
-                    if (file) {
-                        const reader = new FileReader();
-                        reader.onload = (e) => {
-                            const base64Data = e.target.result.split(',')[1];
-                            fileData = {
-                                base64Data: base64Data,
-                                mimeType: file.type,
-                                fileName: file.name
-                            };
-                            processAndSend(fileData);
-                        };
-                        reader.readAsDataURL(file);
-                    } else {
-                        processAndSend(null);
-                    }
-                },
-
-                async deleteCandidate(candidateId) {
-                    const candidate = this.candidates.find(c => c.id === candidateId);
-                    if (!candidate) return;
-
-                    Swal.fire({
-                        title: 'Anda Yakin?',
-                        html: `Anda akan menghapus kandidat <strong>${candidate.nama}</strong>. <br><br> Tindakan ini akan menghapus semua suara terkait dan tidak dapat dibatalkan.`,
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#e11d48',
-                        cancelButtonColor: '#3b82f6',
-                        confirmButtonText: 'Ya, Hapus Saja!',
-                        cancelButtonText: 'Jangan, Batalkan'
-                    }).then(async (result) => {
-                        if (result.isConfirmed) {
-                            try {
-                                const deleteResult = await this.callApi('deleteCandidate', candidateId);
-                                if (deleteResult.success) {
-                                    await this.loadAllData();
-                                    Swal.fire('Terhapus!', `Kandidat ${candidate.nama} berhasil dihapus.`, 'success');
-                                }
-                            } catch (error) {}
-                        }
-                    });
-                },
-
-                openAddUserModal() { this.showAddUser = true; },
-                closeAddUserModal() {
-                    this.showAddUser = false;
-                    this.userForm = { email: '', password: '', role: 'voter' };
-                },
-                async addUser() {
-                    if (!this.userForm.email.trim() || !this.userForm.password.trim()) {
-                        Swal.fire('Data Tidak Lengkap', 'User Name dan Password wajib diisi.', 'error');
-                        return;
-                    }
-                    try {
-                        const result = await this.callApi('addUser', this.userForm.email, this.userForm.password, this.userForm.role);
-                        if (result.success) {
-                            await this.loadAllData();
-                            this.closeAddUserModal();
-                            Swal.fire('Berhasil!', 'Pengguna baru telah ditambahkan.', 'success');
-                        }
-                    } catch (error) {}
-                },
-                openEditUserModal(userToEdit) {
-                    this.editUserForm.originalEmail = userToEdit.email;
-                    this.editUserForm.email = userToEdit.email;
-                    this.editUserForm.role = userToEdit.role;
-                    this.editUserForm.newPassword = '';
-                    this.showEditUser = true;
-                },
-                closeEditUserModal() { this.showEditUser = false; },
-                async updateUser() {
-                    try {
-                        const result = await this.callApi('updateUser', this.editUserForm);
-                        if (result.success) {
-                            if (this.editUserForm.originalEmail === this.user.email) {
-                                this.user.email = this.editUserForm.email;
-                                localStorage.setItem('votingUser', JSON.stringify(this.user));
-                            }
-                            await this.loadAllData();
-                            this.closeEditUserModal();
-                            Swal.fire('Berhasil!', 'Data pengguna telah diperbarui.', 'success');
-                        }
-                    } catch (error) {}
-                },
-                deleteUser(email) {
-                    if (email === this.user.email) {
-                        Swal.fire('Aksi Ditolak', 'Anda tidak dapat menghapus akun Anda sendiri.', 'error');
-                        return;
-                    }
-                    Swal.fire({
-                        title: 'Hapus Pengguna Ini?',
-                        html: `Anda akan menghapus <strong>${email}</strong>. <br><br> Semua data voting terkait pengguna ini juga akan dihapus.`,
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#e11d48',
-                        confirmButtonText: 'Ya, Hapus!',
-                        cancelButtonText: 'Batal'
-                    }).then(async (result) => {
-                        if (result.isConfirmed) {
-                            try {
-                                const deleteResult = await this.callApi('deleteUser', email);
-                                if (deleteResult.success) {
-                                    await this.loadAllData();
-                                    Swal.fire('Terhapus!', `Pengguna ${email} telah dihapus.`, 'success');
-                                }
-                            } catch (error) {}
-                        }
-                    });
-                },
-
-                openChangePasswordModal() {
-                    this.changePasswordForm = { current: '', new: '', confirm: '' };
-                    this.showChangePasswordModal = true;
-                },
-                closeChangePasswordModal() { this.showChangePasswordModal = false; },
-                async changePassword() {
-                    if (!this.changePasswordForm.current || !this.changePasswordForm.new) {
-                        Swal.fire('Data Tidak Lengkap', 'Semua field wajib diisi.', 'warning');
-                        return;
-                    }
-                    if (this.changePasswordForm.new !== this.changePasswordForm.confirm) {
-                        Swal.fire('Password Tidak Cocok', 'Password baru dan konfirmasi tidak sama.', 'error');
-                        return;
-                    }
-
-                    try {
-                        const result = await this.callApi('changePassword', this.user.email, this.changePasswordForm.current, this.changePasswordForm.new);
-                        if (result.success) {
-                            this.closeChangePasswordModal();
-                            Swal.fire('Berhasil!', 'Password Anda telah berhasil diubah.', 'success');
-                        }
-                    } catch (error) {}
-                },
-
-                async forgotCurrentPassword() {
-                    Swal.fire({
-                        title: 'Kirim Password ke Email?',
-                        html: `Kami akan mengirimkan password Anda saat ini ke email <strong>${this.user.email}</strong>. Lanjutkan?`,
-                        icon: 'question',
-                        showCancelButton: true,
-                        confirmButtonColor: '#6366f1',
-                        cancelButtonColor: '#d33',
-                        confirmButtonText: 'Ya, Kirimkan!',
-                        cancelButtonText: 'Batal'
-                    }).then(async (result) => {
-                        if (result.isConfirmed) {
-                            try {
-                                const apiResult = await this.callApi('sendCurrentPasswordToEmail', this.user.email);
-                                if (apiResult.success) {
-                                    Swal.fire('Terkirim!', 'Password Anda telah dikirim. Silakan periksa kotak masuk email Anda.', 'success');
-                                }
-                            } catch (error) {}
-                        }
-                    });
-                },
-
-                showSuccessReset() {
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'success',
-                        title: 'Semua Data Voting Telah Direset',
-                        showConfirmButton: false,
-                        timer: 2000,
-                        timerProgressBar: true,
-                        toast: true
-                    });
-                },
-
-                async resetVotes() {
-                    Swal.fire({
-                        title: 'RESET SEMUA DATA VOTING?',
-                        html: "Tindakan ini bersifat <strong>permanen</strong> dan akan menghapus semua rekam jejak suara. <br><br> Masukan <strong>PIN ADMIN</strong> di bawah untuk konfirmasi.",
-                        icon: 'warning',
-                        input: 'password',
-                        inputPlaceholder: 'Masukan PIN ADMIN di sini',
-                        inputAttributes: {
-                            autocapitalize: 'off',
-                            autocorrect: 'off'
-                        },
-                        showCancelButton: true,
-                        confirmButtonText: 'Lanjutkan Reset',
-                        confirmButtonColor: '#e11d48',
-                        cancelButtonText: 'Batalkan',
-                        showLoaderOnConfirm: true,
-                        preConfirm: (inputValue) => {
-                            if (inputValue !== '270113') {
-                                Swal.showValidationMessage('Konfirmasi salah! Masukan "PIN ADMIN" dengan benar.');
-                                return false;
-                            }
-                            return inputValue;
-                        },
-                        allowOutsideClick: () => !Swal.isLoading()
-                    }).then(async (result) => {
-                        if (result.isConfirmed) {
-                            try {
-                                const apiResult = await this.callApi('resetAllVotes');
-                                if (apiResult.success) {
-                                    this.votes = [];
-                                    this.userHasVoted = false;
-                                    this.calculateResults();
-                                    this.showSuccessReset();
-                                }
-                            } catch (error) {}
-                        }
-                    });
-                },
-
-                calculateResults() {
-                    const results = [];
-                    const totalVotes = this.votes.length;
-                    this.candidates.forEach(candidate => {
-                        const candidateVotes = this.votes.filter(v => v.candidateId == candidate.id).length;
-                        const percentage = totalVotes > 0 ? Math.round((candidateVotes / totalVotes) * 100) : 0;
-                        results.push({
-                            id: candidate.id,
-                            nama: candidate.nama,
-                            votes: candidateVotes,
-                            percentage: percentage
-                        });
-                    });
-                    this.votingResults = results.sort((a, b) => b.votes - a.votes);
-                },
-
-                init() {
-                    try {
-                        const savedUser = localStorage.getItem('votingUser');
-                        if (savedUser) {
-                            this.user = JSON.parse(savedUser);
-                            this.currentPage = 'dashboard';
-                            this.loadAllData();
-                        }
-                    } catch (error) {
-                        localStorage.removeItem('votingUser');
-                    }
-
-                    lucide.createIcons();
-                }
-            }
-        }
-    </script>
+// Jam dan tanggal (WIB)
+function waktu() {
+  const n = new Date(), zona = { timeZone: 'Asia/Jakarta' };
+  document.getElementById('jam').textContent =
+    n.toLocaleTimeString('en-GB', zona) + ' WIB';
+  document.getElementById('tanggal').textContent =
+    n.toLocaleDateString('id-ID', { ...zona, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+waktu();
+setInterval(waktu, 1000);
+</script>
 </body>
 </html>
